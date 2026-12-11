@@ -1,9 +1,1 @@
-node_modules/
-.expo/
-dist/
-.env*
-*.jks
-*.p8
-*.p12
-*.key
-*serviceAccount*.json
+!*
