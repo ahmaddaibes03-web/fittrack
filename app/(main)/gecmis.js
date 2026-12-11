@@ -3,12 +3,12 @@ import { useState } from 'react';
 import {
   View,
   Modal,
-  Share,
   ScrollView,
   Pressable,
-  Alert,
   StyleSheet,
 } from 'react-native';
+import { Alert } from '../../utils/alerts';
+import { Share } from '../../utils/share';
 
 import { useAuth } from '../../context/AuthContext';
 

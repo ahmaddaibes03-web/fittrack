@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert } from 'react-native';
+import { Alert } from '../../utils/alerts';
 import { useRouter } from 'expo-router';
 
 import {

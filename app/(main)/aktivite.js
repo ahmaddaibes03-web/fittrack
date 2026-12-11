@@ -24,8 +24,8 @@ import {
   View,
   Pressable,
   StyleSheet,
-  Alert,
-} from 'react-native';
+  } from 'react-native';
+import { Alert } from '../../utils/alerts';
 
 import {
   useRouter,

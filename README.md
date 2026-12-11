@@ -4,25 +4,20 @@ Mobil Programlama laboratuvar föyü ve Devamı.pdf temel alınarak React Native
 
 ## Kurulum
 
-Bu arşiv kaynak dosyalarını içerir. Expo SDK'ya uygun package.json, package-lock.json ve assets klasörü aşağıdaki kurulum sırasında oluşturulur.
+Bu arşiv mobil ve web kaynaklarını, package.json dosyasını ve GitHub Pages dağıtım betiğini içerir. Proje klasöründe:
 
 ```powershell
-npx create-expo-app@latest fittrack --template blank
-cd fittrack
-npx expo install expo-router react-native-safe-area-context react-native-screens expo-linking expo-constants expo-status-bar
-npx expo install firebase @react-native-async-storage/async-storage
-npx expo install expo-location expo-sensors expo-haptics expo-notifications
-npx expo install react-native-maps react-native-svg
-npx expo install expo-font @expo/vector-icons
-npx expo install @expo-google-fonts/marck-script @expo-google-fonts/andika
+npm install
+npx expo install react-native-web react-dom
+npx expo install --check
 ```
 
-Arşiv içeriğini proje köküne kopyalayın. package.json dosyasındaki `main` alanını `expo-router/entry` yapın. Arşivdeki app.json föydeki ayarları içerir; varsa mevcut ikon ve diğer geçerli ayarları koruyun. .gitignore dosyasını mevcut kurallarla birleştirin.
+package-lock.json npm tarafından oluşturulur; GitHub'a ekleyiniz. Mevcut projenizi güncelliyorsanız Firebase yapılandırmanızı ve özel renklerinizi yedekleyiniz. Firebase ayarları artık config/firebaseConfig.js dosyasındadır.
 
 ## Firebase
 
 1. Firebase Console'da FitTrack projesi oluşturun.
-2. Web uygulaması ekleyin (FitTrack Mobile), firebaseConfig nesnesini config/firebase.js dosyasına yerleştirin.
+2. Web uygulaması ekleyin (FitTrack Mobile), firebaseConfig nesnesini config/firebaseConfig.js dosyasına yerleştirin.
 3. Authentication → Sign-in method → Email/Password sağlayıcısını etkinleştirin.
 4. Firestore Database → Create database → Standard → uygun Avrupa bölgesi → Production mode seçin.
 5. Firestore Database → Rules bölümüne firestore.rules dosyasının içeriğini yapıştırıp Publish yapın. Kurallar her kullanıcının yalnızca kendi profil, aktivite ve rozetlerine erişmesini sağlar. Koleksiyonlar uygulama tarafından oluşturulur.
@@ -53,3 +48,15 @@ Expo Go ile QR kodu okutun. Pedometer desteklenmezse manuel adım girişi kullan
 ## Doğrulama ve teslim
 
 Kaynaklar sözdizimi ve yerel import/export bakımından kontrol edildi. Örnek aktivite hesapları ve rozet kuralları yerel JavaScript testinden geçti. Firebase, Expo Go, GPS, sensörler ve bildirimler gerçek cihazda henüz doğrulanmadı. TEST-KONTROL.md ve YAPAY-ZEKA-RAPORU.md dosyalarını kendi testlerinizden sonra tamamlayın. node_modules ve .expo klasörlerini GitHub'a yüklemeyin.
+
+## Web ve GitHub Pages
+
+```powershell
+npm run web
+npm run build:web
+npm run deploy
+```
+
+GitHub deposunun adı `fittrack` olmalıdır (farklı ad kullanılırsa app.json içindeki experiments.baseUrl güncellenir). GitHub Settings → Pages → Deploy from a branch → gh-pages → /(root) → Save. Firebase Authentication → Settings → Authorized domains alanına GitHub Pages alan adını ekleyiniz. Ana dalda tüm kaynak kodlar, package.json ve oluşturulan package-lock.json bulunmalıdır; gh-pages dalı yalnızca derlenmiş web çıktısını içerir. dist, node_modules ve .expo ana dala eklenmez.
+
+Web için harita yerine rota noktası sayısı gösterilir. Yerel bildirimler web üzerinde kapalıdır. GPS ve hareket sensörleri tarayıcı/cihaz izinlerine bağlıdır; manuel kayıt kullanılabilir. Web paylaşımı desteklenmiyorsa özet kopyalanır. Web uyarıları ve onayları tarayıcı iletişim kutuları kullanır. Mobil uygulamanın özgün harita, bildirim ve kimlik doğrulama kodları korunmuştur. Web derlemesi, gerçek Firebase bağlantısı ve yayınlama işlemi bu arşiv hazırlanırken çalıştırılmamıştır; yerel test gereklidir.

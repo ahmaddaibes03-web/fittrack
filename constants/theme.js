@@ -1,31 +1,31 @@
 export const COLORS = {
-  primary: "#18181B",
-  secondary: "#27272A",
-  accent: "#EA580C",
+  primary: '#505C83',
+  secondary: '#41639B',
+  accent: '#A84D69',
 
-  lavender: "#E4E4E7",
-  blue: "#E2E8F0",
-  rose: "#FFEDD5",
-  peach: "#FED7AA",
+  lavender: '#EBEDF5',
+  blue: '#E8EFF9',
+  rose: '#F9E9EE',
+  peach: '#FFF0E9',
 
-  mediumBlue: "#27272A",
-  mediumRose: "#EA580C",
-  mediumPeach: "#F8C4B5",
+  mediumBlue: '#7693C5',
+  mediumRose: '#D68B9F',
+  mediumPeach: '#F8C4B5',
 
-  background: "#F4F4F5",
-  surface: "#FFFFFF",
+  background: '#F9F7F8',
+  surface: '#FFFFFF',
 
-  text: "#292D3D",
-  muted: "#565D70",
-  border: "#D1D5DB",
+  text: '#292D3D',
+  muted: '#565D70',
+  border: '#BEC5DD',
 
-  success: "#28674D",
-  danger: "#A43648",
-  white: "#FFFFFF",
+  success: '#28674D',
+  danger: '#A43648',
+  white: '#FFFFFF',
 };
 
 export const FONTS = {
-  title: "MarckScript_400Regular",
-  regular: "Andika_400Regular",
-  bold: "Andika_700Bold",
+  title: 'MarckScript_400Regular',
+  regular: 'Andika_400Regular',
+  bold: 'Andika_700Bold',
 };

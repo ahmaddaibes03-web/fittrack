@@ -20,7 +20,8 @@
           "motionPermission": "FitTrack hareket verilerinize erişmek istiyor."
         }
       ],
-      "expo-notifications"
+      "expo-notifications",
+      "expo-status-bar"
     ],
     "android": {
       "package": "com.student.fittrack",
@@ -30,6 +31,13 @@
     },
     "ios": {
       "bundleIdentifier": "com.student.fittrack"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "experiments": {
+      "baseUrl": "/fittrack"
     }
   }
 }

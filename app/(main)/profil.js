@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react';
 
 import {
   View,
-  Alert,
   Switch,
   StyleSheet,
 } from 'react-native';
+import { Alert } from '../../utils/alerts';
 
 import {
   signOut,

@@ -6,9 +6,9 @@ import {
 
 import {
   View,
-  Alert,
   AppState,
 } from 'react-native';
+import { Alert } from '../../utils/alerts';
 
 import { useFocusEffect } from 'expo-router';
 
